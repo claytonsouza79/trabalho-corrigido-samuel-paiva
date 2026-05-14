@@ -1,0 +1,271 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url("background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* =============================================
+   HEADER (ESTILO INDEX)
+   ============================================= */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 10px 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+/* LOGO */
+.logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+/* =============================================
+   MENU — DESKTOP
+   ============================================= */
+nav {
+    width: 100%;
+    text-align: center;
+    padding: 0;
+    border-top: none;
+    background: transparent;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    transition: .3s;
+}
+
+nav ul li a:hover {
+    color: gold;
+}
+
+/* =============================================
+   BOTÃO HAMBÚRGUER
+   ============================================= */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    width: 40px;
+    height: 40px;
+    outline: none;
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+}
+
+.bar {
+    display: block;
+    height: 3px;
+    width: 25px;
+    background-color: #ffffff;
+    margin: 4px 0;
+    border-radius: 3px;
+    transition: 0.4s;
+}
+
+/* Animação X quando menu aberto */
+.menu-toggle.is-active .bar:nth-child(1) {
+    transform: translateY(11px) rotate(45deg);
+}
+.menu-toggle.is-active .bar:nth-child(2) {
+    opacity: 0;
+}
+.menu-toggle.is-active .bar:nth-child(3) {
+    transform: translateY(-11px) rotate(-45deg);
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 160px 20px 30px; /* Ajustado para compensar o header fixo */
+}
+
+.hero h1 {
+    font-size: 55px;
+    color: gold;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 20px;
+    color: #ddd;
+}
+
+/* CARD */
+.card {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 35px;
+    background: rgba(0, 0, 0, 0.72);
+    border: 1px solid rgba(255, 215, 0, 0.18);
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.06);
+}
+
+.card h2 {
+    color: gold;
+    margin-bottom: 20px;
+    font-size: 32px;
+}
+
+.card p {
+    color: #ddd;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+/* MAPA */
+iframe {
+    width: 100%;
+    height: 500px;
+    border: none;
+    border-radius: 20px;
+    margin-top: 30px;
+}
+
+/* BOTÃO */
+.btn-voltar {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    background: rgba(0, 0, 0, 0.82);
+    color: gold;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    padding: 14px 22px;
+    border-radius: 14px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .3s;
+    z-index: 100;
+}
+
+.btn-voltar:hover {
+    background: gold;
+    color: black;
+}
+
+/* RESPONSIVO */
+@media(max-width:768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 110px;
+        left: 0;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        text-align: center;
+        padding: 10px 0;
+        box-sizing: border-box;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    nav ul li {
+        width: 100%;
+    }
+
+    nav ul li a {
+        display: block;
+        padding: 14px 20px;
+        font-size: 16px;
+        border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+    }
+
+    nav ul li:last-child a {
+        border-bottom: none;
+    }
+
+    .hero {
+        padding-top: 100px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 24px;
+    }
+
+    .card p {
+        font-size: 16px;
+    }
+
+    iframe {
+        height: 320px;
+    }
+
+    .btn-voltar {
+        left: 10px;
+        bottom: 10px;
+        padding: 12px 18px;
+        font-size: 14px;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.75);
+    margin-top: 30px;
+    color: gold;
+}
